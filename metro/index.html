@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- ============================================
+     LABORATORIO WCAG — PÁGINA CON ERRORES
+     Metro de Medellín — Programa Estud-IA
+
+     Esta página tiene AL MENOS 20 errores de
+     accesibilidad intencionales. Tu misión es
+     encontrarlos y corregirlos todos.
+
+     Errores ocultos en:
+     - HTML semántico
+     - Atributos ARIA
+     - Contraste de color
+     - Navegación por teclado
+     - Formularios
+     - Imágenes
+     - Estructura de encabezados
+     ============================================ -->
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metro de MEDELLÍN</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ERROR 1: <div> en lugar de <header> READY-->
+    <!-- ERROR 2: Sin role="banner" ni landmark READY-->
+    <header class="header" role="banner">
+      <div class="header-container">
+        <!-- ERROR 3: Imagen sin alt READY-->
+        <img
+          src="images/logo-metro.svg"
+          class="logo-img"
+          alt="El metro de Medellín"
+        />
+        <span class="logo-text">METRO MEDELLÍN</span>
+
+        <!-- ERROR 4: Navegación sin <nav> ni aria-label READY-->
+        <nav class="nav-links" aria-label="Navegación principal">
+          <span class="status-dot active"></span> Línea A
+          <span class="status-dot active"></span> Línea B
+          <span class="status-dot active"></span> Tranvía
+        </nav>
+
+        <!-- ERROR 5: Botón sin aria-label (solo icono) READY-->
+        <!-- ERROR 6: Div usado como botón en vez de <button> READY-->
+        <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+
+        <div class="user-area">
+          <span class="user-name">Mariana Gómez</span>
+          <span class="user-role">Usuario Platino</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ERROR 7: No hay <main> ni landmarks READY-->
+    <main class="layout" role="main">
+      <!-- ERROR 8: <div> en lugar de <aside> READY-->
+      <aside class="sidebar" aria-label="Planificador de viajes">
+        <!-- ERROR 9: Encabezado salta de h1 a h3 (no hay h2) READY-->
+      <h2 class="sidebar-title">Planifica tu viaje</h2>
+
+      <!-- ERROR 10: Inputs sin <label> asociado READY-->
+      <!-- ERROR 11: Sin aria-required en campos obligatorios READY-->
+      <div class="form-group">
+        <label class="form-label" for="origin">ORIGEN</label>
+        <input id="origin" type="text" class="form-input" placeholder="¿Desde dónde sales?">
+      </div>
+
+      <!-- ERROR 12: Botón swap sin texto ni aria-label READY-->
+      <button type="button" class="swap-btn" aria-label="Intercambiar origen y destino" onclick="alert('swap')">⇅</button>
+
+      <div class="form-group">
+        <label class="form-label" for="destination">DESTINO</label>
+        <input id="destination" type="text" class="form-input" placeholder="¿A dónde vas?">
+      </div>
+
+      <!-- ERROR 13: <div> usado como botón READY-->
+      <button class="search-btn" onclick="alert('Buscar')">Buscar Rutas ›</button>
+
+      <div class="eco-card">
+        <span class="eco-label">IMPACTO AMBIENTAL</span>
+        <div class="eco-content">
+          <!-- ERROR 14: Emoji como único contenido informativo sin alternativa -->
+          <span class="eco-icon" aria-hidden="true">🌱</span>
+          <div>
+            <span class="eco-value">12.5kg CO2</span>
+            <!-- ERROR 15: Texto con contraste insuficiente READY #1B5E20-->
+            <span class="eco-desc">Ahorrados este mes</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <!-- ERROR 16: Múltiples h1 en la misma página READY-->
+      <h2 class="greeting">¡Hola, Mariana Gómez! 👋</h2>
+      <!-- ERROR 17: Texto con bajo contraste READY #212121-->
+      <p class="subtitle">"Viajar es cultura, cuidar el Metro es civismo."</p>
+
+      <!-- Tarjeta Cívica -->
+      <div class="civica-card">
+        <!-- ERROR 16: Múltiples h1 en la misma página READY READY-->
+        <h2 class="civica-title">CÍVICA DIGITAL</h2>
+        <span class="civica-label">SALDO DISPONIBLE</span>
+        <div class="civica-balance">$45.200 <span class="civica-currency">COP</span></div>
+        <div class="civica-details">
+          <div>
+            <span class="detail-label">TITULAR</span>
+            <span class="detail-value">MARIANA GÓMEZ</span>
+          </div>
+          <div>
+            <span class="detail-label">ID USUARIO</span>
+            <span class="detail-value">1023***456</span>
+          </div>
+        </div>
+        <div class="civica-actions">
+          <!-- ERROR 18: Divs como botones sin role ni tabindex READY-->
+          <button type="button" class="btn-primary" onclick="alert('Recargar')">➕ Recargar Cívica</button>
+          <button type="button" class="btn-secondary" onclick="alert('QR')">📱 Generar QR</button>
+        </div>
+      </div>
+
+      <!-- Estaciones -->
+      <!-- ERROR 19: Encabezado salta niveles (h1 → h4) READY-->
+      <h3 class="section-title">⭐ Estaciones Favoritas</h3>
+      <!-- ERROR: enlace sin href real ni indicación de propósito READY-->
+      <a href="#" class="manage-link" aria-label="Gestionar estaciones favoritas" onclick="alert('gestionar')">Gestionar favoritos</a>
+
+      <div class="stations-grid">
+        <div class="station-card">
+          <div class="station-top">
+            <!-- ERROR 20: Imagen decorativa sin alt="" (tiene alt descriptivo incorrecto) READY-->
+            <img src="images/icono-linea-a.svg" alt="">
+            <span class="station-badge">LÍNEA A</span>
+          </div>
+          <div class="station-name">Poblado</div>
+          <div class="station-status">
+            <span class="status-indicator normal"></span>
+            Operación Normal
+          </div>
+        </div>
+
+        <div class="station-card">
+          <div class="station-top">
+            <img src="images/icono-transferencia.svg" alt="">
+            <span class="station-badge transfer">TRANSFERENCIA</span>
+          </div>
+          <div class="station-name">San Antonio</div>
+          <div class="station-status">
+            <span class="status-indicator normal"></span>
+            Operación Normal
+          </div>
+        </div>
+
+        <div class="station-card">
+          <div class="station-top">
+            <img src="images/icono-linea-a.svg" alt="">
+            <span class="station-badge">LÍNEA A</span>
+          </div>
+          <div class="station-name">Envigado</div>
+          <div class="station-status">
+            <span class="status-indicator warning"></span>
+            Alta Afluencia
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa -->
+      <div class="map-section">
+        <!-- ERROR: Imagen informativa sin alt descriptivo READY-->
+        <img src="images/mapa-red.svg" class="map-image" alt="Mapa de la red del Metro de Medellín">
+        <button type="button" class="map-btn" onclick="alert('red')">● Ver red completa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERROR: <div> en lugar de <footer> READY-->
+  <footer class="footer">
+    <span class="footer-copy">© 2024 Metro de Medellín Ltda.</span>
+    <div class="footer-links">
+      <!-- ERROR: Enlaces sin href READY-->
+      <a href="#" onclick="alert('términos')">Términos y Condiciones</a>
+      <a href="#" onclick="alert('privacidad')">Política de Privacidad</a>
+    </div>
+    <div class="footer-right">
+      <span class="footer-system">SISTEMA INTEGRADO DE TRANSPORTE DEL VALLE DE ABURRÁ</span>
+      <div class="footer-badges">
+        <span class="badge badge-metro">M</span>
+        <span class="badge badge-tranvia">T</span>
+        <span class="badge badge-cable">C</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
